@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bus Pass Verification</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Bus Pass Verification</h1>
+
+    {% if valid %}
+
+        <h2>✓ VALID BUS PASS</h2>
+
+        <p>
+            This bus pass is genuine and currently active.
+        </p>
+
+        <hr>
+
+        <p>
+            <strong>Pass Number:</strong>
+            {{ bus_pass.pass_number }}
+        </p>
+
+        <p>
+            <strong>Route:</strong>
+            {{ route.source }}
+            →
+            {{ route.destination }}
+        </p>
+
+        <p>
+            <strong>Pass Type:</strong>
+            {{ pass_type.name }}
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ bus_pass.price }}
+        </p>
+
+        <p>
+            <strong>Issue Date:</strong>
+            {{ bus_pass.issue_date }}
+        </p>
+
+        <p>
+            <strong>Expiry Date:</strong>
+            {{ bus_pass.expiry_date }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ bus_pass.status }}
+        </p>
+
+    {% else %}
+
+        <h2>✗ INVALID BUS PASS</h2>
+
+        <p>
+            This bus pass could not be verified.
+        </p>
+
+        {% if bus_pass %}
+
+            <p>
+                <strong>Pass Number:</strong>
+                {{ bus_pass.pass_number }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ bus_pass.status }}
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Cloud Bus Pass</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🚌 CloudBus
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/routes">
+                Routes
+            </a>
+
+            <a href="/apply-pass">
+                Apply Pass
+            </a>
+
+            <a href="/my-pass">
+                My Pass
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <!-- Welcome -->
+
+        <section class="hero">
+
+            <h1>
+                Welcome,
+                {{ current_user.name }}
+                👋
+            </h1>
+
+            <p>
+                Manage your bus passes and travel easily
+                with our cloud-based booking system.
+            </p>
+
+            <a href="/apply-pass"
+               class="btn btn-light">
+
+                Apply for a Bus Pass
+
+            </a>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+
+        <h2>
+            Quick Actions
+        </h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+
+                <h3>
+                    🚌 Bus Routes
+                </h3>
+
+                <p>
+                    Explore available bus routes and
+                    destinations.
+                </p>
+
+                <br>
+
+                <a href="/routes"
+                   class="btn">
+
+                    View Routes
+
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    🎫 Apply for Pass
+                </h3>
+
+                <p>
+                    Apply for a new bus pass using
+                    our online system.
+                </p>
+
+                <br>
+
+                <a href="/apply-pass"
+                   class="btn">
+
+                    Apply Now
+
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    🎟️ My Bus Pass
+                </h3>
+
+                <p>
+                    View your active digital bus pass
+                    and QR code.
+                </p>
+
+                <br>
+
+                <a href="/my-pass"
+                   class="btn">
+
+                    View My Pass
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- System Features -->
+
+        <h2>
+            Why CloudBus?
+        </h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+
+                <h3>
+                    🔐 Secure
+                </h3>
+
+                <p>
+                    Your pass information is securely
+                    stored in the database.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    🎫 Digital Pass
+                </h3>
+
+                <p>
+                    No need to carry a physical ticket.
+                    Access your digital bus pass online.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    📱 QR Verification
+                </h3>
+
+                <p>
+                    Verify bus passes using a unique
+                    QR code.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    ☁️ Cloud Ready
+                </h3>
+
+                <p>
+                    Designed for scalability and
+                    reliable cloud deployment.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 Cloud Bus Pass Management System
+        </p>
+
+        <p>
+            Secure • Scalable • Reliable
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static',
+                    filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>

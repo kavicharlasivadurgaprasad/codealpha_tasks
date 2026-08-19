@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bus Routes</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Available Bus Routes</h1>
+
+    <table>
+
+        <tr>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Distance</th>
+            <th>Fare</th>
+        </tr>
+
+        {% for route in routes %}
+
+        <tr>
+
+            <td>{{ route.source }}</td>
+
+            <td>{{ route.destination }}</td>
+
+            <td>{{ route.distance }} km</td>
+
+            <td>₹{{ route.fare }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+
+</html>

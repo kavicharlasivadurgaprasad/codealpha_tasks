@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pass Types - Bus Pass System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Available Bus Pass Types</h1>
+
+    <table>
+
+        <tr>
+            <th>Pass Type</th>
+            <th>Duration</th>
+            <th>Price</th>
+        </tr>
+
+        {% for pass_type in pass_types %}
+
+        <tr>
+            <td>{{ pass_type.name }}</td>
+            <td>{{ pass_type.duration_days }} days</td>
+            <td>₹{{ pass_type.price }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

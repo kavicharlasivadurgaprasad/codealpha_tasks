@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <h2>Pending Bus Pass Applications</h2>
+
+    {% if applications %}
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Route</th>
+            <th>Pass Type</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for application in applications %}
+
+        <tr>
+
+            <td>
+                {{ application.id }}
+            </td>
+
+            <td>
+                {{ application.user_id }}
+            </td>
+
+            <td>
+                {{ application.route_id }}
+            </td>
+
+            <td>
+                {{ application.pass_type_id }}
+            </td>
+
+            <td>
+                ₹{{ application.price }}
+            </td>
+
+            <td>
+                {{ application.status }}
+            </td>
+
+            <td>
+
+                <a href="/admin/application/{{ application.id }}/approve">
+                    Approve
+                </a>
+
+                |
+
+                <a href="/admin/application/{{ application.id }}/reject">
+                    Reject
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No pending applications.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/logout">Logout</a>
+
+</div>
+
+</body>
+
+</html>

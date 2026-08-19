@@ -1,0 +1,227 @@
+{
+    "intents": [
+
+        {
+            "tag": "greeting",
+            "patterns": [
+                "hello",
+                "hi",
+                "hey",
+                "good morning",
+                "good afternoon",
+                "good evening",
+                "hello there",
+                "hey there"
+            ],
+            "responses": [
+                "Hello! How can I help you?",
+                "Hi! Welcome to our support chatbot.",
+                "Hello! What can I do for you today?"
+            ]
+        },
+
+        {
+            "tag": "services",
+            "patterns": [
+                "what services do you provide",
+                "what services do you offer",
+                "tell me about your services",
+                "what do you offer",
+                "what kind of services do you provide",
+                "what can you help me with",
+                "tell me about your company services",
+                "what does your company do"
+            ],
+            "responses": [
+                "We provide cloud computing, web development and IT services."
+            ]
+        },
+
+        {
+            "tag": "pricing",
+            "patterns": [
+                "how much does it cost",
+                "what is the price",
+                "how much do your services cost",
+                "what are your prices",
+                "tell me about pricing",
+                "how much do you charge",
+                "what is the cost"
+            ],
+            "responses": [
+                "Our pricing depends on the service you choose. Please contact our support team for detailed pricing information."
+            ]
+        },
+
+        {
+            "tag": "contact",
+            "patterns": [
+                "how can i contact you",
+                "contact support",
+                "how do i contact support",
+                "i want to contact you",
+                "how can i reach you",
+                "where can i contact you",
+                "contact your team"
+            ],
+            "responses": [
+                "You can contact our support team through email."
+            ]
+        },
+
+        {
+            "tag": "working_hours",
+            "patterns": [
+                "what are your working hours",
+                "when are you open",
+                "what time do you open",
+                "what time do you close",
+                "when can i contact support",
+                "are you open today",
+                "what are your business hours"
+            ],
+            "responses": [
+                "Our support team is available Monday to Friday from 9 AM to 6 PM."
+            ]
+        },
+
+        {
+            "tag": "location",
+            "patterns": [
+                "where are you located",
+                "what is your location",
+                "where is your office",
+                "where is your company located",
+                "what is your address",
+                "where can i find you"
+            ],
+            "responses": [
+                "Our office location details are available on our contact page."
+            ]
+        },
+
+        {
+            "tag": "payment",
+            "patterns": [
+                "what payment methods do you accept",
+                "how can i pay",
+                "what payment options are available",
+                "can i pay online",
+                "do you accept credit cards",
+                "do you accept online payment"
+            ],
+            "responses": [
+                "We support common online payment methods. Please contact our team for available payment options."
+            ]
+        },
+
+        {
+            "tag": "refund",
+            "patterns": [
+                "how can i get a refund",
+                "what is your refund policy",
+                "can i get my money back",
+                "i want a refund",
+                "how do refunds work",
+                "can i cancel and get a refund"
+            ],
+            "responses": [
+                "Refund eligibility depends on the service and applicable policy. Please contact support for assistance."
+            ]
+        },
+
+        {
+            "tag": "account",
+            "patterns": [
+                "how do i create an account",
+                "how can i register",
+                "how do i sign up",
+                "create an account",
+                "i want to register",
+                "how can i create a new account"
+            ],
+            "responses": [
+                "You can create an account by selecting the registration option on our website."
+            ]
+        },
+
+        {
+            "tag": "login",
+            "patterns": [
+                "how do i login",
+                "how can i log in",
+                "i cannot login",
+                "login problem",
+                "i am unable to login",
+                "why can't i login"
+            ],
+            "responses": [
+                "Please check your username and password. If you still cannot log in, contact our support team."
+            ]
+        },
+
+        {
+            "tag": "password",
+            "patterns": [
+                "i forgot my password",
+                "how can i reset my password",
+                "reset password",
+                "forgot password",
+                "i cannot remember my password",
+                "how do i change my password"
+            ],
+            "responses": [
+                "You can reset your password using the 'Forgot Password' option on the login page."
+            ]
+        },
+
+        {
+            "tag": "support",
+            "patterns": [
+                "i need help",
+                "can you help me",
+                "i have a problem",
+                "i need technical support",
+                "help me",
+                "can someone help me"
+            ],
+            "responses": [
+                "Of course! Please tell me more about the problem you are experiencing."
+            ]
+        },
+
+        {
+            "tag": "thanks",
+            "patterns": [
+                "thank you",
+                "thanks",
+                "thank you so much",
+                "thanks for helping",
+                "i appreciate your help",
+                "that was helpful"
+            ],
+            "responses": [
+                "You're welcome!",
+                "Happy to help!",
+                "Glad I could help."
+            ]
+        },
+
+        {
+            "tag": "goodbye",
+            "patterns": [
+                "bye",
+                "goodbye",
+                "see you later",
+                "talk to you later",
+                "have a nice day",
+                "see you"
+            ],
+            "responses": [
+                "Goodbye! Have a great day!",
+                "Thanks for chatting with us. Goodbye!"
+            ]
+        }
+
+    ]
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Bus Pass</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Digital Bus Pass</h1>
+
+    {% if bus_pass %}
+
+        <h2>Bus Pass Details</h2>
+
+        <p>
+            <strong>Pass Number:</strong>
+            {{ bus_pass.pass_number }}
+        </p>
+
+        <p>
+            <strong>Route:</strong>
+            {{ route.source }}
+            →
+            {{ route.destination }}
+        </p>
+
+        <p>
+            <strong>Pass Type:</strong>
+            {{ pass_type.name }}
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ bus_pass.price }}
+        </p>
+
+        <p>
+            <strong>Issue Date:</strong>
+            {{ bus_pass.issue_date }}
+        </p>
+
+        <p>
+            <strong>Expiry Date:</strong>
+            {{ bus_pass.expiry_date }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ bus_pass.status }}
+        </p>
+
+        <h3>QR Code</h3>
+
+        <img
+            src="{{ url_for(
+                'static',
+                filename='qrcodes/' + bus_pass.pass_number + '.png'
+            ) }}"
+            width="200"
+            alt="Bus Pass QR Code"
+        >
+
+    {% else %}
+
+        <p>
+            You do not have an active bus pass yet.
+        </p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

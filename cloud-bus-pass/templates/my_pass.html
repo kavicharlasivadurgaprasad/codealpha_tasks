@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Digital Bus Pass - CloudBus</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🚌 CloudBus
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/routes">
+                Routes
+            </a>
+
+            <a href="/apply-pass">
+                Apply Pass
+            </a>
+
+            <a href="/my-pass">
+                My Pass
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        {% if bus_pass %}
+
+            <!-- Digital Pass -->
+
+            <div class="pass-card">
+
+                <!-- Pass Header -->
+
+                <div class="pass-header">
+
+                    <h2>
+                        🚌 CLOUD BUS PASS
+                    </h2>
+
+                    <p>
+                        DIGITAL TRAVEL PASS
+                    </p>
+
+                </div>
+
+
+                <!-- Pass Information -->
+
+                <div class="pass-body">
+
+                    <div class="pass-info">
+
+
+                        <!-- Pass Number -->
+
+                        <div class="pass-field">
+
+                            <strong>
+                                PASS NUMBER
+                            </strong>
+
+                            {{ bus_pass.pass_number }}
+
+                        </div>
+
+
+                        <!-- Status -->
+
+                        <div class="pass-field">
+
+                            <strong>
+                                STATUS
+                            </strong>
+
+                            <span class="status
+                                {% if bus_pass.status == 'APPROVED'
+                                   or bus_pass.status == 'ACTIVE' %}
+                                    status-active
+                                {% elif bus_pass.status == 'PENDING' %}
+                                    status-pending
+                                {% elif bus_pass.status == 'REJECTED'
+                                   or bus_pass.status == 'EXPIRED' %}
+                                    status-rejected
+                                {% endif %}">
+
+                                {{ bus_pass.status }}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- Route -->
+
+                        <div class="pass-field">
+
+                            <strong>
+                                ROUTE
+                            </strong>
+
+                            {{ route.source }}
+
+                            <span class="route-arrow">
+                                →
+                            </span>
+
+                            {{ route.destination }}
+
+                        </div>
+
+
+                        <!-- Pass Type -->
+
+                        <div class="pass-field">
+
+                            <strong>
+                                PASS TYPE
+                            </strong>
+
+                            {{ pass_type.name }}
+
+                        </div>
+
+
+                        <!-- Price -->
+
+                        <div class="pass-field">
+
+                            <strong>
+                                PRICE
+                            </strong>
+
+                            ₹{{ bus_pass.price }}
+
+                        </div>
+
+
+                        <!-- Issue Date -->
+
+                        <div class="pass-field">
+
+                            <strong>
+                                ISSUE DATE
+                            </strong>
+
+                            {{ bus_pass.issue_date }}
+
+                        </div>
+
+
+                        <!-- Expiry Date -->
+
+                        <div class="pass-field">
+
+                            <strong>
+                                EXPIRY DATE
+                            </strong>
+
+                            {{ bus_pass.expiry_date }}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QR Code -->
+
+                    <div class="qr-section">
+
+                        <h3>
+                            QR Verification
+                        </h3>
+
+                        <p>
+                            Scan this QR code to verify
+                            the authenticity of your bus pass.
+                        </p>
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='qrcodes/' +
+                                bus_pass.pass_number + '.png'
+                            ) }}"
+                            alt="Bus Pass QR Code"
+                        >
+
+                        <p>
+                            <strong>
+                                Pass ID:
+                            </strong>
+
+                            {{ bus_pass.pass_number }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Navigation Button -->
+
+            <div style="text-align: center; margin-top: 25px;">
+
+                <a href="/dashboard"
+                   class="btn">
+
+                    ← Back to Dashboard
+
+                </a>
+
+            </div>
+
+
+        {% else %}
+
+            <!-- No Pass -->
+
+            <div class="verification-card">
+
+                <h2>
+                    🎫 No Active Bus Pass
+                </h2>
+
+                <p style="margin: 20px 0;">
+
+                    You do not have an active bus pass yet.
+
+                </p>
+
+                <a href="/apply-pass"
+                   class="btn">
+
+                    Apply for a Bus Pass
+
+                </a>
+
+                <br><br>
+
+                <a href="/dashboard"
+                   class="btn btn-light">
+
+                    Back to Dashboard
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 Cloud Bus Pass Management System
+        </p>
+
+        <p>
+            Secure • Scalable • Reliable
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static',
+                    filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>
